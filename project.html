@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Your Grade</title>
+</head>
+<body>
+
+  <div>
+   
+<style>
+
+  div{padding: 50px 15px ;
+    border-style:solid ;
+    border-width: 3px;
+    background-color: rgb(166, 244, 166);
+    border-radius: 20px;
+    width: 60%;
+    text-align: center;
+    margin: auto;
+  }
+
+  #output{background-color: rgb(191, 241, 191);}
+
+  #btn{
+    background-color: rgb(131, 131, 234);
+    color: aliceblue;
+    border-width: 3px;
+    padding: 15px 30px;
+    border-radius: 20px;
+    width: 20%;
+  }
+  #btn:hover {
+  transition: 0.3s ease; 
+  background-color: darkblue; 
+}
+    
+  
+</style>
+
+    <label>name : </label>
+    <input type="text" name="name" id="student_name"   required  placeholder="enter your name"><br><br>
+
+    <label>total of grades : </label>
+    <input type="text" name="total of grades" id="total_of_grades" required placeholder="Enter your total score out of 100 " ><br><br>
+
+<br><br>
+<button   id="btn" onclick="check()">submit</button><br><br>
+
+
+<div id="output"></div>
+
+<script>
+
+  function getgrade(totall){
+  if (totall >= 85) return "A" 
+  if (totall>=70) return "B";
+  if (totall>=60) return "C";
+  if (totall>=50) return "D";
+  return "F";
+  }
+
+  let colors = {
+    A: "lightblue",
+    B: "lightblue",
+    C: "orange",
+    D: "khaki",
+    F: "lightcoral"
+  };
+ 
+
+    let grades={
+    A:"Excellent! Keep shining",
+    B:"Great job! You are doing very well",
+    C:"Good! But you can push yourself more",
+    D:"You passed, but try harder next time",
+    F:"Do not give up! Failure is the first step to success"
+  }
+
+  function check(){
+    let name=document.querySelector('#student_name').value;
+    let totall=document.querySelector('#total_of_grades').value;
+    let output=document.querySelector("#output")
+
+
+
+            
+  if(totall.length>3){
+    alert('unvalid grade')
+    output.innerHTML=" "
+    
+        return;
+
+  }
+   
+    let grade = getgrade(Number(totall));
+    output.style.backgroundColor=colors[grade];
+
+      document.querySelector("#output").innerHTML =
+        `<h3>Hello <b>${name}</b>! You got <b>${grade}</b></h3>
+         <p><i>"${grades[grade]}"</i></p>`;
+
+
+ 
+
+  }
+
+  
+</script>
+
+    
+
+  </div>
+  
+</body>
+</html>
